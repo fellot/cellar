@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="search-filter">
+    <form method="get" action="{{ url_for('index') }}">
+        <input type="text" name="search" placeholder="Search..." value="{{ request.args.get('search', '') }}">
+        <select name="filter">
+            <option value="all" {% if filter_consumed == 'all' %}selected{% endif %}>All</option>
+            <option value="not_consumed" {% if filter_consumed == 'not_consumed' %}selected{% endif %}>Not consumed</option>
+            <option value="consumed" {% if filter_consumed == 'consumed' %}selected{% endif %}>Consumed</option>
+        </select>
+        <select name="sort">
+            <option value="" {% if not sort_field %}selected{% endif %}>Sort by</option>
+            <option value="name" {% if sort_field == 'name' %}selected{% endif %}>Name</option>
+            <option value="vintage" {% if sort_field == 'vintage' %}selected{% endif %}>Vintage</option>
+        </select>
+        <select name="order">
+            <option value="asc" {% if sort_order != 'desc' %}selected{% endif %}>Ascending</option>
+            <option value="desc" {% if sort_order == 'desc' %}selected{% endif %}>Descending</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Apply</button>
+    </form>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Country & Region</th>
+            <th>Vintage</th>
+            <th>Drinking window</th>
+            <th>Peak year</th>
+            <th>Food pairing notes</th>
+            <th>Meal</th>
+            <th>Style</th>
+            <th>Grapes</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for wine in wines %}
+        <tr class="{% if wine.consumed %}consumed{% endif %}">
+            <td>{{ wine.full_name or '' }}</td>
+            <td>{{ wine.country_region or '' }}</td>
+            <td>{{ wine.vintage or '' }}</td>
+            <td>{{ wine.drinking_window or '' }}</td>
+            <td>{{ wine.peak_year or '' }}</td>
+            <td>{{ wine.food_pairing_notes or '' }}</td>
+            <td>{{ wine.meal or '' }}</td>
+            <td>{{ wine.style or '' }}</td>
+            <td>{{ wine.grapes or '' }}</td>
+            <td>{% if wine.consumed %}Consumed{% else %}Available{% endif %}</td>
+            <td>
+                {% if wine.consumed %}
+                    {% if wine.consumption_note %}
+                        <span title="{{ wine.consumption_note }} on {{ wine.consumption_timestamp.strftime('%Y-%m-%d %H:%M:%S') }}">Note</span>
+                    {% endif %}
+                {% else %}
+                    <button class="btn btn-primary" onclick="consumePrompt({{ wine.id }})">Consume</button>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        {% if wines|length == 0 %}
+        <tr>
+            <td colspan="11">No wines found.</td>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<!-- Hidden form used to submit consumption requests -->
+<form id="consume-form" method="post" style="display: none;"></form>
+
+{% endblock %}

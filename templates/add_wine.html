@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-container">
+    <h2>Add a New Wine</h2>
+    <form method="post" enctype="multipart/form-data" id="add-form">
+        <div class="form-group">
+            <label for="image">Photo (optional)</label>
+            <input type="file" id="image" name="image" accept="image/*">
+            <small>Use a descriptive filename to assist with extraction (e.g. "Chateau_Margaux_2015_France.jpg").</small>
+            <button type="button" id="extract-btn" class="btn btn-secondary" style="margin-top:0.5rem;">Extract details</button>
+            <div id="extract-message" style="margin-top:0.5rem;color:#555;font-size:0.9rem;"></div>
+        </div>
+        <div class="form-group">
+            <label for="full_name">Bottle name</label>
+            <input type="text" id="full_name" name="full_name">
+        </div>
+        <div class="form-group">
+            <label for="country_region">Country & Region/Appellation</label>
+            <input type="text" id="country_region" name="country_region">
+        </div>
+        <div class="form-group">
+            <label for="vintage">Vintage year</label>
+            <input type="number" id="vintage" name="vintage" min="1900">
+        </div>
+        <div class="form-group">
+            <label for="drinking_window">Drinking window</label>
+            <input type="text" id="drinking_window" name="drinking_window">
+        </div>
+        <div class="form-group">
+            <label for="peak_year">Peak year</label>
+            <input type="text" id="peak_year" name="peak_year">
+        </div>
+        <div class="form-group">
+            <label for="food_pairing_notes">Food pairing notes</label>
+            <textarea id="food_pairing_notes" name="food_pairing_notes" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="meal">Meal to have with this wine</label>
+            <input type="text" id="meal" name="meal">
+        </div>
+        <div class="form-group">
+            <label for="style">Style</label>
+            <input type="text" id="style" name="style">
+        </div>
+        <div class="form-group">
+            <label for="grapes">Grapes</label>
+            <input type="text" id="grapes" name="grapes">
+        </div>
+        <div class="form-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Add wine</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
